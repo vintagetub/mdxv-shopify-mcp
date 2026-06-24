@@ -416,7 +416,7 @@ export function registerCollectionTools(server: McpServer) {
       rules: z.array(z.object({
         column: z.string().describe("Rule column (e.g. TAG, TITLE, TYPE, VENDOR, VARIANT_PRICE)"),
         relation: z.string().describe("Rule relation (e.g. EQUALS, CONTAINS, STARTS_WITH, GREATER_THAN)"),
-        condition: z.string().describe("Rule condition value (e.g. \"Family:ASPIRATIONS\", \"shower\")"),
+        condition: z.string().describe("Rule condition value (e.g. \"Collection:Featured\", \"faucet\")"),
       })).describe("Array of rules that determine which products are included"),
       disjunctive: z.boolean().optional().default(false).describe("If true, products matching ANY rule are included (OR). If false, products must match ALL rules (AND). Default: false (AND)."),
       descriptionHtml: z.string().optional().describe("Description (HTML)"),

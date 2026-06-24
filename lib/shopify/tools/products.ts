@@ -53,9 +53,9 @@ export function registerProductTools(server: McpServer) {
   // 1. search_products
   server.tool(
     "search_products",
-    'Search and list products in the Shopify store. Supports Shopify search syntax: title:shower*, product_type:bathtub, vendor:"American Standard", status:active. IMPORTANT for tags: tag values with special characters must be quoted, e.g. tag:"Family:ASPIRATIONS" (not tag:Family:ASPIRATIONS). Simple tags work without quotes: tag:closeout.',
+    'Search and list products in the Shopify store. Supports Shopify search syntax: title:faucet*, product_type:bathtub, vendor:"DXV", status:active. IMPORTANT for tags: tag values with special characters must be quoted, e.g. tag:"Collection:Featured" (not tag:Collection:Featured). Simple tags work without quotes: tag:closeout.',
     {
-      query: z.string().optional().describe('Shopify search query. Examples: "title:shower*", "status:active", "tag:\"Family:ASPIRATIONS\"" (quotes required for tags containing colons or spaces)'),
+      query: z.string().optional().describe('Shopify search query. Examples: "title:faucet*", "status:active", "tag:\"Collection:Featured\"" (quotes required for tags containing colons or spaces)'),
       first: z.number().optional().default(25).describe("Number of results (default 25, max 100)"),
       after: z.string().optional().describe("Pagination cursor from a previous response"),
     },
