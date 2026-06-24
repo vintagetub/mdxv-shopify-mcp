@@ -56,7 +56,7 @@ lib/shopify/tools/<domain>.ts      ← one file per domain. Each exports registe
 - **Auth model:** `SHOPIFY_CLIENT_ID` + `SHOPIFY_CLIENT_SECRET` are exchanged
   for a short-lived token (~24h), cached in memory and auto-refreshed.
   There is **no** static `shpat_` token to manage.
-- **API version** is pinned by `SHOPIFY_API_VERSION` (default `2026-01`).
+- **API version** is pinned by `SHOPIFY_API_VERSION` (default `2026-04`).
 
 ## Environment variables (all four required)
 
@@ -65,7 +65,7 @@ lib/shopify/tools/<domain>.ts      ← one file per domain. Each exports registe
 | `SHOPIFY_STORE_DOMAIN` | `maidstonedxv.myshopify.com` | The `.myshopify.com` domain, not `maidstonedxv.com`. |
 | `SHOPIFY_CLIENT_ID` | (from app credentials) | OAuth Client ID. |
 | `SHOPIFY_CLIENT_SECRET` | (from app credentials) | OAuth Client Secret. Treat as a password. |
-| `SHOPIFY_API_VERSION` | `2026-01` | Pin to a stable Admin API version. |
+| `SHOPIFY_API_VERSION` | `2026-04` | Pin to a stable Admin API version. |
 
 Locally, copy `.env.example` → `.env.local` and fill these in. **Never commit
 `.env` / `.env.local`** — `.gitignore` already excludes them.
