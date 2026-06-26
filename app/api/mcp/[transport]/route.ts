@@ -48,4 +48,26 @@ const handler = createMcpHandler(
   }
 );
 
-export { handler as GET, handler as POST, handler as DELETE };
+const MCP_AUTH_TOKEN = process.env.MCP_AUTH_TOKEN;
+
+function authorized(req: Request): boolean {
+  // Fail closed: if no token is configured, reject everything.
+  if (!MCP_AUTH_TOKEN) return false;
+  return req.headers.get("authorization") === `Bearer ${MCP_AUTH_TOKEN}`;
+}
+
+async function guarded(req: Request) {
+  if (!authorized(req)) {
+    return new Response(
+      JSON.stringify({
+        jsonrpc: "2.0",
+        error: { code: -32001, message: "Unauthorized" },
+        id: null,
+      }),
+      { status: 401, headers: { "Content-Type": "application/json" } }
+    );
+  }
+  return handler(req);
+}
+
+export { guarded as GET, guarded as POST, guarded as DELETE };
