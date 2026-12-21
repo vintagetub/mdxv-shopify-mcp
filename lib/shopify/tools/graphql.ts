@@ -10,7 +10,7 @@ export function registerGraphQLTools(server: McpServer) {
     "Run a raw Shopify Admin GraphQL QUERY (read-only). Mutations are blocked — use the specific write tools (update_product, create_product, adjust_inventory, etc.) or run_mutation instead. This is a power-user tool for custom queries not covered by other tools.",
     {
       query: z.string().describe("Full GraphQL query string (queries only, no mutations)"),
-      variables: z.record(z.any()).optional().describe("Optional variables object"),
+      variables: z.record(z.string(), z.any()).optional().describe("Optional variables object"),
     },
     async ({ query, variables }) => {
       try {
@@ -46,7 +46,7 @@ export function registerGraphQLTools(server: McpServer) {
     "⚠️ This executes an ARBITRARY mutation against the Shopify Admin API. Only use for operations not covered by other write tools. Confirm with user first. This tool MODIFIES data in the Shopify store.",
     {
       mutation: z.string().describe("Full GraphQL mutation string"),
-      variables: z.record(z.any()).optional().describe("Optional variables object"),
+      variables: z.record(z.string(), z.any()).optional().describe("Optional variables object"),
     },
     async ({ mutation, variables }) => {
       try {
